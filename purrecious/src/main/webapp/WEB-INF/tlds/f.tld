@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taglib xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-jsptaglibrary_2_1.xsd" version="2.1">
+  <tlib-version>1.0</tlib-version>
+  <short-name>f</short-name>
+  <uri>http://purrecious/fn</uri>
+  <function><name>h</name><function-class>com.purrecious.util.Fmt</function-class><function-signature>java.lang.String h(java.lang.Object)</function-signature></function>
+  <function><name>money</name><function-class>com.purrecious.util.Fmt</function-class><function-signature>java.lang.String money(java.lang.Object)</function-signature></function>
+  <function><name>date</name><function-class>com.purrecious.util.Fmt</function-class><function-signature>java.lang.String date(java.lang.Object)</function-signature></function>
+  <function><name>dateLong</name><function-class>com.purrecious.util.Fmt</function-class><function-signature>java.lang.String dateLong(java.lang.Object)</function-signature></function>
+  <function><name>dateIso</name><function-class>com.purrecious.util.Fmt</function-class><function-signature>java.lang.String dateIso(java.lang.Object)</function-signature></function>
+  <function><name>time</name><function-class>com.purrecious.util.Fmt</function-class><function-signature>java.lang.String time(java.lang.Object)</function-signature></function>
+  <function><name>timeInput</name><function-class>com.purrecious.util.Fmt</function-class><function-signature>java.lang.String timeInput(java.lang.Object)</function-signature></function>
+  <function><name>datetime</name><function-class>com.purrecious.util.Fmt</function-class><function-signature>java.lang.String datetime(java.lang.Object)</function-signature></function>
+  <function><name>id</name><function-class>com.purrecious.util.Fmt</function-class><function-signature>java.lang.String id(java.lang.String, java.lang.Object)</function-signature></function>
+  <function><name>badge</name><function-class>com.purrecious.util.Fmt</function-class><function-signature>java.lang.String badge(java.lang.Object)</function-signature></function>
+  <function><name>firstWord</name><function-class>com.purrecious.util.Fmt</function-class><function-signature>java.lang.String firstWord(java.lang.Object)</function-signature></function>
+  <function><name>initial</name><function-class>com.purrecious.util.Fmt</function-class><function-signature>java.lang.String initial(java.lang.Object)</function-signature></function>
+</taglib>
