@@ -14,7 +14,11 @@ public final class Db {
         String opts = "sslmode=require&stringtype=unspecified";
         if (env != null && !env.isEmpty()) {    // Heroku: postgres://user:pass@host:port/dbname
             java.net.URI u = java.net.URI.create(env);
-            String[] ui = u.getUserInfo().split(":", 2);
+            String userInfo = u.getUserInfo();
+            if (userInfo == null || !("postgres".equals(u.getScheme()) || "postgresql".equals(u.getScheme()))) {
+                throw new IllegalArgumentException("DATABASE_URL must be a PostgreSQL connection URL.");
+            }
+            String[] ui = userInfo.split(":", 2);
             URL = "jdbc:postgresql://" + u.getHost() + ":" + (u.getPort() > 0 ? u.getPort() : 5432) + u.getPath() + "?" + opts;
             USER = ui[0];
             PASS = ui.length > 1 ? ui[1] : "";

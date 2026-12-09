@@ -58,7 +58,7 @@ public class CustomerServlet extends BaseServlet {
                 "WHERE p.customerID = ? AND s.serviceType = 'Grooming' AND b.bookingStatus = 'Completed'", id));
         rq.setAttribute("spent", Db.sum("SELECT COALESCE(SUM(pay.amount),0) FROM booking b JOIN pet p ON b.petID = p.petID JOIN payment pay ON b.paymentID = pay.paymentID " +
                 "WHERE p.customerID = ? AND pay.paymentStatus = 'Paid'", id));
-        rq.setAttribute("next", Db.one(Sql.BOOKING + "WHERE p.customerID = ? AND b.bookingStatus IN ('Pending','Confirmed') AND b.checkInDate >= CURDATE() " +
+        rq.setAttribute("next", Db.one(Sql.BOOKING + "WHERE p.customerID = ? AND b.bookingStatus IN ('Pending','Confirmed') AND b.checkInDate >= CURRENT_DATE " +
                 "ORDER BY b.checkInDate, sc.startTime LIMIT 1", id));
         view(rq, rs, "customer/dashboard");
     }
@@ -104,7 +104,7 @@ public class CustomerServlet extends BaseServlet {
     private void services(HttpServletRequest rq, HttpServletResponse rs) throws ServletException, IOException {
         rq.setAttribute("services", Db.all("SELECT * FROM service ORDER BY serviceType, price"));
         rq.setAttribute("outlets", Db.all("SELECT * FROM outlet"));
-        rq.setAttribute("schedules", Db.all("SELECT sc.*, o.outletName FROM schedule sc JOIN outlet o ON sc.outletID = o.outletID WHERE sc.scheduleDate >= CURDATE() ORDER BY sc.scheduleDate, sc.startTime"));
+        rq.setAttribute("schedules", Db.all("SELECT sc.*, o.outletName FROM schedule sc JOIN outlet o ON sc.outletID = o.outletID WHERE sc.scheduleDate >= CURRENT_DATE ORDER BY sc.scheduleDate, sc.startTime"));
         view(rq, rs, "customer/services");
     }
 
@@ -139,7 +139,7 @@ public class CustomerServlet extends BaseServlet {
         rq.setAttribute("servicesJson", Json.of(Db.all("SELECT serviceID, serviceName, serviceType, price, serviceDesc, outletID FROM service ORDER BY price")));
         rq.setAttribute("outletsJson", Json.of(Db.all("SELECT outletID, outletName, outletAddress FROM outlet ORDER BY outletName")));
         rq.setAttribute("schedulesJson", Json.of(Db.all("SELECT scheduleID, scheduleDate, startTime, endTime, availableSlot, outletID FROM schedule " +
-                "WHERE scheduleDate >= CURDATE() AND availableSlot > 0 ORDER BY scheduleDate, startTime")));
+                "WHERE scheduleDate >= CURRENT_DATE AND availableSlot > 0 ORDER BY scheduleDate, startTime")));
         rq.setAttribute("preService", lng(rq, "service"));
         rq.setAttribute("prePet", lng(rq, "pet"));
         rq.setAttribute("error", error);

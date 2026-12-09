@@ -67,11 +67,11 @@ public class StaffServlet extends BaseServlet {
         rq.setAttribute("nCustomers", Db.count("SELECT COUNT(*) FROM customer"));
         rq.setAttribute("nPets", Db.count("SELECT COUNT(*) FROM pet"));
         rq.setAttribute("nActive", Db.count("SELECT COUNT(*) FROM booking WHERE bookingStatus IN ('Pending','Confirmed')"));
-        rq.setAttribute("nIn", Db.count("SELECT COUNT(*) FROM booking WHERE checkInDate = CURDATE() AND bookingStatus <> 'Cancelled'"));
-        rq.setAttribute("nOut", Db.count("SELECT COUNT(*) FROM booking WHERE checkOutDate = CURDATE() AND bookingStatus <> 'Cancelled'"));
+        rq.setAttribute("nIn", Db.count("SELECT COUNT(*) FROM booking WHERE checkInDate = CURRENT_DATE AND bookingStatus <> 'Cancelled'"));
+        rq.setAttribute("nOut", Db.count("SELECT COUNT(*) FROM booking WHERE checkOutDate = CURRENT_DATE AND bookingStatus <> 'Cancelled'"));
         rq.setAttribute("nPending", Db.count("SELECT COUNT(*) FROM payment pay JOIN booking b ON b.paymentID = pay.paymentID WHERE pay.paymentStatus = 'Pending' AND b.bookingStatus <> 'Cancelled'"));
         rq.setAttribute("recent", Db.all(Sql.BOOKING + "ORDER BY b.bookingDate DESC LIMIT 5"));
-        rq.setAttribute("today", Db.all("SELECT sc.*, o.outletName FROM schedule sc JOIN outlet o ON sc.outletID = o.outletID WHERE sc.scheduleDate = CURDATE() ORDER BY sc.startTime"));
+        rq.setAttribute("today", Db.all("SELECT sc.*, o.outletName FROM schedule sc JOIN outlet o ON sc.outletID = o.outletID WHERE sc.scheduleDate = CURRENT_DATE ORDER BY sc.startTime"));
         view(rq, rs, "staff/dashboard");
     }
 
@@ -244,10 +244,10 @@ public class StaffServlet extends BaseServlet {
                         id = Db.insert(c, "INSERT INTO service (serviceName, serviceType, price, serviceDesc, staffID, outletID) VALUES (?,?,?,?,?,?)", name, type, price, desc, uid(rq), outletVal);
                     }
                     if (type.equals("Boarding"))
-                        Db.update(c, "INSERT INTO boarding (serviceID, boardingType, roomType) VALUES (?,?,?) ON DUPLICATE KEY UPDATE boardingType = VALUES(boardingType), roomType = VALUES(roomType)",
+                        Db.update(c, "INSERT INTO boarding (serviceID, boardingType, roomType) VALUES (?,?,?) ON CONFLICT (serviceID) DO UPDATE SET boardingType = EXCLUDED.boardingType, roomType = EXCLUDED.roomType",
                                 id, p(rq, "boardingType").isEmpty() ? "Standard" : p(rq, "boardingType"), p(rq, "roomType").isEmpty() ? name : p(rq, "roomType"));
                     else
-                        Db.update(c, "INSERT INTO grooming (serviceID, groomingType, serviceDetails) VALUES (?,?,?) ON DUPLICATE KEY UPDATE groomingType = VALUES(groomingType), serviceDetails = VALUES(serviceDetails)",
+                        Db.update(c, "INSERT INTO grooming (serviceID, groomingType, serviceDetails) VALUES (?,?,?) ON CONFLICT (serviceID) DO UPDATE SET groomingType = EXCLUDED.groomingType, serviceDetails = EXCLUDED.serviceDetails",
                                 id, p(rq, "groomingType").isEmpty() ? "Basic" : p(rq, "groomingType"), p(rq, "serviceDetails"));
                     c.commit();
                     flash(rq, "Service saved.");
