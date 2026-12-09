@@ -58,7 +58,7 @@
     <a class="only-mobile" href="${ctx}/logout">Log out</a>
   </nav>
   <div class="me"><div class="avatar">${f:initial(sessionScope.name)}</div>
-    <div class="hide-sm"><b>Hi, ${f:h(f:firstWord(sessionScope.name))}</b><small>Welcome back! 🐾</small></div>
+    <div class="hide-sm"><b>Hi, ${f:h(f:firstWord(sessionScope.name))}</b><small>Welcome back!</small></div>
     <a class="btn small ghost hide-sm" href="${ctx}/logout">Log out</a></div>
 </header>
 <main class="page">
