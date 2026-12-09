@@ -7,7 +7,7 @@
 <body>
 <div class="auth">
   <div class="form">
-    <div class="brand"><span class="logo">🐾</span><span>Purrecious <small>&amp; Pawsome</small></span></div>
+    <div class="brand"><img class="logo" src="${ctx}/assets/img/logoPurrecious.jpeg" alt="Purrecious &amp; Pawsome"></div>
     <h1>Welcome Back! 🐾</h1>
     <p class="muted">Login to manage your cat's care</p>
     <t:flash/>

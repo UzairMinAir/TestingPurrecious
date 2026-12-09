@@ -20,7 +20,7 @@
 <c:when test="${role == 'staff'}">
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="${ctx}/staff/dashboard"><span class="logo">🐾</span><span>Purrecious <small>&amp; Pawsome</small></span></a>
+    <a class="brand" href="${ctx}/staff/dashboard"><img class="logo" src="${ctx}/assets/img/logoPurrecious.jpeg" alt="Purrecious &amp; Pawsome"></a>
     <div class="me"><div class="avatar">${f:initial(sessionScope.name)}</div><div><b>${f:h(sessionScope.name)}</b><small>${f:h(sessionScope.position)}</small></div></div>
     <nav>
       <a href="${ctx}/staff/dashboard" class="${active == 'dashboard' ? 'on' : ''}">Dashboard</a>
@@ -47,7 +47,7 @@
 <c:otherwise>
 <header class="topbar">
   <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-  <a class="brand" href="${ctx}/customer/dashboard"><span class="logo">🐾</span><span>Purrecious <small>&amp; Pawsome</small></span></a>
+  <a class="brand" href="${ctx}/customer/dashboard"><img class="logo" src="${ctx}/assets/img/logoPurrecious.jpeg" alt="Purrecious &amp; Pawsome"></a>
   <nav id="mainNav">
     <a href="${ctx}/customer/dashboard" class="${active == 'dashboard' ? 'on' : ''}">Dashboard</a>
     <a href="${ctx}/customer/pets" class="${active == 'pets' ? 'on' : ''}">My Cats</a>

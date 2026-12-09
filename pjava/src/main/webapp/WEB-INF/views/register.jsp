@@ -6,9 +6,9 @@
 <link rel="stylesheet" href="${ctx}/assets/css/style.css"></head>
 <body>
 <div class="auth flip">
-  <div class="art" style="background-image:url('${ctx}/assets/img/register.jpg'),linear-gradient(160deg,#c4b5fd,#7c3aed 60%,#4f46e5)">😺</div>
+  <div class="art" style="background-image:url('${ctx}/assets/img/catVertical1.jpeg'),linear-gradient(160deg,#c4b5fd,#7c3aed 60%,#4f46e5)">😺</div>
   <div class="form">
-    <div class="brand"><span class="logo">🐾</span><span>Purrecious <small>&amp; Pawsome</small></span></div>
+    <div class="brand"><img class="logo" src="${ctx}/assets/img/logoPurrecious.jpeg" alt="Purrecious &amp; Pawsome"></div>
     <h1>Create Account 😺</h1>
     <p class="muted">Join us and give your cat the best care</p>
     <c:forEach var="er" items="${errors}"><div class="alert error">${f:h(er)}</div></c:forEach>
