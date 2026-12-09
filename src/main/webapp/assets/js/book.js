@@ -7,39 +7,41 @@
   const rm = n => 'RM ' + Number(n).toFixed(2);
   const fmtD = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
   const fmtT = t => { const [h, m] = t.split(':'); const x = +h; return ((x % 12) || 12) + ':' + m + ' ' + (x < 12 ? 'AM' : 'PM'); };
-  const svc = () => SERVICES.find(s => s.serviceID === S.service);
-  const sch = () => SCHEDULES.find(s => s.scheduleID === S.schedule);
+  const svc = () => SERVICES.find(s => s.serviceid === S.service);
+  const sch = () => SCHEDULES.find(s => s.scheduleid === S.schedule);
 
   function renderServices() {
-    $('serviceList').innerHTML = SERVICES.filter(s => s.serviceType === S.type).map(s =>
-      `<button type="button" class="opt ${S.service === s.serviceID ? 'sel' : ''}" data-id="${s.serviceID}">
-        <span class="ico">${S.type === 'Boarding' ? '🛏' : '✂️'}</span>
-        <span class="grow"><b>${esc(s.serviceName)}</b><br><small>${esc(s.serviceDesc)}</small></span>
-        <span class="price">${rm(s.price)} / ${S.type === 'Boarding' ? 'night' : 'session'}</span></button>`).join('');
+    const services = SERVICES.filter(s => s.servicetype === S.type);
+    $('serviceList').innerHTML = services.length ? services.map(s =>
+      `<button type="button" class="opt ${S.service === s.serviceid ? 'sel' : ''}" data-id="${s.serviceid}">
+        <span class="ico">${S.type === 'Boarding' ? 'B' : 'G'}</span>
+        <span class="grow"><b>${esc(s.servicename)}</b><br><small>${esc(s.servicedesc)}</small></span>
+        <span class="price">${rm(s.price)} / ${S.type === 'Boarding' ? 'night' : 'session'}</span></button>`).join('') :
+      `<div class="card empty">No ${esc(S.type)} services are available right now.</div>`;
   }
   function renderPets() {
-    $('petList').innerHTML = PETS.map(p => `<button type="button" class="opt petopt ${S.pet === p.petID ? 'sel' : ''}" data-id="${p.petID}">
-      <span class="ico">🐱</span><b>${esc(p.petName)}</b><small>${esc(p.breed)}</small></button>`).join('');
+    $('petList').innerHTML = PETS.map(p => `<button type="button" class="opt petopt ${S.pet === p.petid ? 'sel' : ''}" data-id="${p.petid}">
+      <span class="ico">C</span><b>${esc(p.petname)}</b><small>${esc(p.breed)}</small></button>`).join('');
   }
   function renderOutlets() {
     const s = svc();
-    $('outletList').innerHTML = OUTLETS.filter(o => !s.outletID || s.outletID === o.outletID).map(o =>
-      `<button type="button" class="opt ${S.outlet === o.outletID ? 'sel' : ''}" data-id="${o.outletID}"><span class="ico">📍</span>
-       <span class="grow"><b>${esc(o.outletName)}</b><br><small>${esc(o.outletAddress)}</small></span></button>`).join('');
-    const list = SCHEDULES.filter(x => x.outletID === S.outlet);
+    $('outletList').innerHTML = OUTLETS.filter(o => !s.outletid || s.outletid === o.outletid).map(o =>
+      `<button type="button" class="opt ${S.outlet === o.outletid ? 'sel' : ''}" data-id="${o.outletid}"><span class="ico">L</span>
+       <span class="grow"><b>${esc(o.outletname)}</b><br><small>${esc(o.outletaddress)}</small></span></button>`).join('');
+    const list = SCHEDULES.filter(x => x.outletid === S.outlet);
     $('f_slot').innerHTML = '<option value="">' + (S.outlet ? (list.length ? 'Select a date and time' : 'No open slots at this branch') : 'Choose a branch first') + '</option>' +
-      list.map(x => `<option value="${x.scheduleID}" ${S.schedule === x.scheduleID ? 'selected' : ''}>${fmtD(x.scheduleDate)} · ${fmtT(x.startTime)} – ${fmtT(x.endTime)} (${x.availableSlot} left)</option>`).join('');
-    const boarding = s.serviceType === 'Boarding';
+      list.map(x => `<option value="${x.scheduleid}" ${S.schedule === x.scheduleid ? 'selected' : ''}>${fmtD(x.scheduledate)} - ${fmtT(x.starttime)} to ${fmtT(x.endtime)} (${x.availableslot} left)</option>`).join('');
+    const boarding = s.servicetype === 'Boarding';
     $('outWrap').hidden = !boarding;
-    if (boarding && sch()) { const d = new Date(sch().scheduleDate + 'T00:00:00'); d.setDate(d.getDate() + 1); $('f_out').min = d.toISOString().slice(0, 10); }
+    if (boarding && sch()) { const d = new Date(sch().scheduledate + 'T00:00:00'); d.setDate(d.getDate() + 1); $('f_out').min = d.toISOString().slice(0, 10); }
   }
-  const nights = () => { const s = sch(), o = $('f_out').value; return s && o ? Math.round((new Date(o) - new Date(s.scheduleDate)) / 864e5) : 0; };
+  const nights = () => { const s = sch(), o = $('f_out').value; return s && o ? Math.round((new Date(o) - new Date(s.scheduledate)) / 864e5) : 0; };
   function renderSummary() {
-    const s = svc(), p = PETS.find(x => x.petID === S.pet), o = OUTLETS.find(x => x.outletID === S.outlet), c = sch(), b = s.serviceType === 'Boarding';
+    const s = svc(), p = PETS.find(x => x.petid === S.pet), o = OUTLETS.find(x => x.outletid === S.outlet), c = sch(), b = s.servicetype === 'Boarding';
     const n = b ? nights() : 1, total = b ? n * s.price : s.price;
     const row = (a, v) => `<div class="sumline"><span>${a}</span><span>${v}</span></div>`;
-    $('summary').innerHTML = row('Cat', esc(p.petName) + ' (' + esc(p.breed) + ')') + row('Service', esc(s.serviceName)) + row('Branch', esc(o.outletName)) +
-      row(b ? 'Check-in' : 'Appointment', fmtD(c.scheduleDate) + ', ' + fmtT(c.startTime)) +
+    $('summary').innerHTML = row('Cat', esc(p.petname) + ' (' + esc(p.breed) + ')') + row('Service', esc(s.servicename)) + row('Branch', esc(o.outletname)) +
+      row(b ? 'Check-in' : 'Appointment', fmtD(c.scheduledate) + ', ' + fmtT(c.starttime)) +
       (b ? row('Check-out', fmtD($('f_out').value)) + row('Duration', n + (n === 1 ? ' night' : ' nights')) : '') +
       `<div class="sumline total"><span>Total Amount</span><span>${rm(total)}</span></div>`;
   }
@@ -49,7 +51,7 @@
     if (S.step === 3) {
       if (!S.outlet) return 'Please choose a branch.';
       if (!S.schedule) return 'Please choose a check-in date and time.';
-      if (svc().serviceType === 'Boarding') { if (!$('f_out').value) return 'Please choose a check-out date.'; if (nights() < 1) return 'Check-out must be after check-in.'; }
+      if (svc().servicetype === 'Boarding') { if (!$('f_out').value) return 'Please choose a check-out date.'; if (nights() < 1) return 'Check-out must be after check-in.'; }
     }
     return '';
   }
@@ -57,7 +59,7 @@
     document.querySelectorAll('[data-step]').forEach(el => el.hidden = +el.dataset.step !== S.step);
     [...$('steps').children].forEach((el, i) => { el.className = i + 1 < S.step ? 'done' : (i + 1 === S.step ? 'now' : ''); });
     $('backBtn').hidden = S.step === 1;
-    $('nextBtn').textContent = S.step === 4 ? 'Confirm & Pay' : 'Next →';
+    $('nextBtn').textContent = S.step === 4 ? 'Confirm & Pay' : 'Next';
     if (S.step === 3) renderOutlets();
     if (S.step === 4) renderSummary();
     $('f_service').value = S.service || ''; $('f_pet').value = S.pet || ''; $('f_schedule').value = S.schedule || '';
@@ -66,7 +68,7 @@
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
     S.type = b.dataset.type;
     document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
-    if (S.service && svc().serviceType !== S.type) S.service = null;
+    if (S.service && svc().servicetype !== S.type) S.service = null;
     renderServices();
   });
   $('serviceList').onclick = e => { const b = e.target.closest('.opt'); if (b) { S.service = +b.dataset.id; S.outlet = S.schedule = null; renderServices(); } };
@@ -79,8 +81,8 @@
     if (S.step === 4) { $('bookForm').submit(); return; }
     S.step++; show();
   };
-  const ps = SERVICES.find(s => s.serviceID === pre.service);
-  if (ps) { S.type = ps.serviceType; S.service = ps.serviceID; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x.dataset.type === S.type)); }
-  if (PETS.some(p => p.petID === pre.pet)) S.pet = pre.pet;
+  const ps = SERVICES.find(s => s.serviceid === pre.service);
+  if (ps) { S.type = ps.servicetype; S.service = ps.serviceid; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x.dataset.type === S.type)); }
+  if (PETS.some(p => p.petid === pre.pet)) S.pet = pre.pet;
   renderServices(); renderPets(); show();
 })();

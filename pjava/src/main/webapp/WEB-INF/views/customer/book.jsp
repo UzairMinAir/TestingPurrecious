@@ -16,7 +16,7 @@
 
   <section data-step="1">
     <h2>Select Service</h2><p class="muted">Choose the type of care for your cat</p>
-    <div class="seg"><button type="button" data-type="Boarding" class="on">🏠 Boarding</button><button type="button" data-type="Grooming">✂️ Grooming</button></div>
+    <div class="seg"><button type="button" data-type="Boarding" class="on">Boarding</button><button type="button" data-type="Grooming">Grooming</button></div>
     <div id="serviceList"></div>
   </section>
   <section data-step="2" hidden>
@@ -36,12 +36,12 @@
   </section>
 
   <div class="alert error" id="stepError" hidden></div>
-  <div class="wiz-nav"><button type="button" class="btn ghost" id="backBtn" hidden>Back</button><button type="button" class="btn" id="nextBtn">Next →</button></div>
+  <div class="wiz-nav"><button type="button" class="btn ghost" id="backBtn" hidden>Back</button><button type="button" class="btn" id="nextBtn">Next</button></div>
 </form>
 <script>
 window.BOOK = { services: ${servicesJson}, pets: ${petsJson}, outlets: ${outletsJson}, schedules: ${schedulesJson}, pre: { service: ${preService}, pet: ${prePet} } };
 </script>
-<script src="${ctx}/assets/js/book.js"></script>
+<script src="${ctx}/assets/js/book.js?v=service-data-fix"></script>
 </c:otherwise>
 </c:choose>
 </div>
