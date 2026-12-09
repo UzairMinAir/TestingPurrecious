@@ -137,7 +137,7 @@ public class StaffServlet extends BaseServlet {
             go(rq, rs, "/staff/bookings?q=" + enc(q) + "&status=" + enc(st));
             return;
         }
-        String sql = Sql.BOOKING + "WHERE (c.customerName LIKE ? OR p.petName LIKE ? OR s.serviceName LIKE ? OR b.bookingID LIKE ?)";
+        String sql = Sql.BOOKING + "WHERE (c.customerName LIKE ? OR p.petName LIKE ? OR s.serviceName LIKE ? OR CAST(b.bookingID AS TEXT) LIKE ?)";
         List<Object> args = new ArrayList<>(Arrays.asList(like(q), like(q), like(q), digits(q)));
         if (STATUSES.contains(st)) { sql += " AND b.bookingStatus = ?"; args.add(st); }
         rq.setAttribute("q", q); rq.setAttribute("status", st); rq.setAttribute("statuses", STATUSES);
@@ -152,7 +152,7 @@ public class StaffServlet extends BaseServlet {
         rq.setAttribute("collected", Db.sum("SELECT COALESCE(SUM(amount),0) FROM payment WHERE paymentStatus = 'Paid'"));
         rq.setAttribute("pending", Db.sum("SELECT COALESCE(SUM(pay.amount),0) FROM payment pay JOIN booking b ON b.paymentID = pay.paymentID WHERE pay.paymentStatus = 'Pending' AND b.bookingStatus <> 'Cancelled'"));
         rq.setAttribute("total", Db.count("SELECT COUNT(*) FROM payment"));
-        rq.setAttribute("rows", Db.all(Sql.BOOKING + "WHERE c.customerName LIKE ? OR b.bookingID LIKE ? OR pay.paymentID LIKE ? ORDER BY pay.paymentID DESC", like(q), digits(q), digits(q)));
+        rq.setAttribute("rows", Db.all(Sql.BOOKING + "WHERE c.customerName LIKE ? OR CAST(b.bookingID AS TEXT) LIKE ? OR CAST(pay.paymentID AS TEXT) LIKE ? ORDER BY pay.paymentID DESC", like(q), digits(q), digits(q)));
         view(rq, rs, "staff/payments");
     }
 
@@ -191,7 +191,7 @@ public class StaffServlet extends BaseServlet {
         rq.setAttribute("showForm", rq.getParameter("new") != null || edit > 0);
         rq.setAttribute("outlets", Db.all("SELECT outletID, outletName FROM outlet ORDER BY outletName"));
         rq.setAttribute("rows", Db.all("SELECT sc.*, o.outletName, ROUND(sc.availableSlot / sc.totalSlot * 100) pct FROM schedule sc JOIN outlet o ON sc.outletID = o.outletID " +
-                "WHERE o.outletName LIKE ? OR sc.scheduleDate LIKE ? ORDER BY sc.scheduleDate DESC, sc.startTime", like(q), like(q)));
+                "WHERE o.outletName LIKE ? OR CAST(sc.scheduleDate AS TEXT) LIKE ? ORDER BY sc.scheduleDate DESC, sc.startTime", like(q), like(q)));
         view(rq, rs, "staff/schedules");
     }
 
