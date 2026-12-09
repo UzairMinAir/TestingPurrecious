@@ -106,7 +106,8 @@ td form{display:inline}
 /* cats */
 .cat{border-top:6px solid var(--p);padding:0}
 .cat:nth-child(even){border-top-color:#ec4899}
-.cat .pic{height:150px;background:linear-gradient(135deg,#ede7ff,#ffe4f1);display:grid;place-items:center;font-size:4.2rem}
+.cat .pic{height:150px;background:linear-gradient(135deg,#ede7ff,#ffe4f1);display:grid;place-items:center;overflow:hidden}
+.cat .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .cat .body{padding:1rem 1.2rem 1.2rem}
 .cat h3{color:var(--p)}.cat:nth-child(even) h3{color:#ec4899}
 .kv{display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0;font-size:.9rem}.kv span:first-child{color:var(--mute)}.kv span:last-child{font-weight:700;text-align:right}
