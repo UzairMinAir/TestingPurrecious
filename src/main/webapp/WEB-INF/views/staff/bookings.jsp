@@ -11,8 +11,17 @@
     <td>${f:date(r.checkInDate)}</td><td>${f:date(r.checkOutDate)}</td><td>${f:money(r.totalAmount)}</td><td>${f:badge(r.paymentStatus)}</td><td>${f:badge(r.bookingStatus)}</td>
     <td><c:choose><c:when test="${r.bookingStatus != 'Cancelled'}">
       <form method="post" class="actions booking-update" data-confirm="Update this booking's status?"><t:csrf/><input type="hidden" name="booking_id" value="${r.bookingID}">
-        <select name="newStatus" style="padding:.3rem"><c:forEach var="s" items="${statuses}"><option ${r.bookingStatus == s ? 'selected' : ''}>${s}</option></c:forEach></select>
-        <button class="btn small">Save</button></form></c:when><c:otherwise><small>—</small></c:otherwise></c:choose></td></tr></c:forEach>
+        <select name="newStatus" data-current="${f:h(r.bookingStatus)}" style="padding:.3rem"><c:forEach var="s" items="${statuses}"><option ${r.bookingStatus == s ? 'selected' : ''}>${s}</option></c:forEach></select>
+        <button type="submit" class="btn small" hidden>Save</button></form></c:when><c:otherwise><small>—</small></c:otherwise></c:choose></td></tr></c:forEach>
   <c:if test="${empty rows}"><tr><td colspan="11" class="empty">No bookings found.</td></tr></c:if>
 </table></div>
+<script>
+document.querySelectorAll('.booking-update').forEach(form => {
+  const status = form.querySelector('[name="newStatus"]');
+  const save = form.querySelector('button[type="submit"]');
+  status.addEventListener('change', () => {
+    save.hidden = status.value === status.dataset.current;
+  });
+});
+</script>
 </t:layout>
