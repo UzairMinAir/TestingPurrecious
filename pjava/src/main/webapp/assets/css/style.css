@@ -87,6 +87,7 @@ input[readonly],input:disabled,select:disabled,textarea:disabled{background:#f3f
 
 /* tables */
 .tablewrap{overflow-x:auto}
+.card.flush.tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th{text-align:left;font-size:.78rem;color:var(--mute);background:#f4f3f9;padding:.7rem .9rem;white-space:nowrap}
 td{padding:.75rem .9rem;border-top:1px solid var(--line);vertical-align:middle}
