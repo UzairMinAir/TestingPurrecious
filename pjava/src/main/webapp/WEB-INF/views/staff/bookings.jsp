@@ -1,7 +1,7 @@
 <%@ include file="/WEB-INF/views/_common.jspf" %>
 <t:layout title="Bookings" active="bookings">
 <h1>Bookings</h1>
-<form class="row searchbar" action="${ctx}/staff/bookings"><input style="flex:1;min-width:200px" name="q" value="${f:h(q)}" placeholder="Search by customer, pet, service or booking no…">
+<form class="row searchbar" action="${ctx}/staff/bookings"><input style="flex:1;min-width:200px" name="q" value="${f:h(q)}" placeholder="Search by customer, pet, service or booking number">
   <select name="status" style="width:auto" onchange="this.form.submit()"><option value="">All statuses</option>
     <c:forEach var="s" items="${statuses}"><option ${status == s ? 'selected' : ''}>${s}</option></c:forEach></select></form>
 <div class="card flush tablewrap"><table>
