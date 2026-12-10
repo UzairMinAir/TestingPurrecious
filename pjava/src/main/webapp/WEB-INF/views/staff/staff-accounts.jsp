@@ -19,7 +19,7 @@
 <div class="card flush tablewrap"><table>
   <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Position</th><th>Access</th><th>Supervisor</th><th>Actions</th></tr>
   <c:forEach var="r" items="${rows}"><tr><td>${f:id('S', r.staffID)}</td><td><b>${f:h(r.staffName)}</b></td><td>${f:h(r.staffEmail)}</td><td>${f:h(r.staffPhone)}</td>
-    <td>${f:h(r.position)}</td><td><span class="badge ${r.accessLevel == 'Admin' ? 'blue' : 'grey'}">${r.accessLevel}</span></td><td>${empty r.supName ? '—' : f:h(r.supName)}</td>
+    <td>${f:h(r.position)}</td><td><span class="badge ${r.accessLevel == 'Admin' ? 'blue' : 'grey'}">${r.accessLevel}</span></td><td>${empty r.supName ? 'None' : f:h(r.supName)}</td>
     <td><div class="actions"><a class="btn small ghost" href="${ctx}/staff/staff-accounts?edit=${r.staffID}">Update</a>
       <c:if test="${r.staffID != sessionScope.uid}"><form method="post" data-confirm="Delete this staff account?"><t:csrf/><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="${r.staffID}"><button class="btn small danger">Delete</button></form></c:if></div></td></tr></c:forEach>
 </table></div>
