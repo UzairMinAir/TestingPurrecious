@@ -10,8 +10,8 @@
     <td>${f:id('BK', r.bookingID)}</td><td><b>${f:h(r.customerName)}</b></td><td>${f:h(r.petName)}</td><td>${f:h(r.serviceName)}</td><td>${f:h(r.outletName)}</td>
     <td>${f:date(r.checkInDate)}</td><td>${f:date(r.checkOutDate)}</td><td>${f:money(r.totalAmount)}</td><td>${f:badge(r.paymentStatus)}</td><td>${f:badge(r.bookingStatus)}</td>
     <td><c:choose><c:when test="${r.bookingStatus != 'Cancelled'}">
-      <form method="post" class="actions" data-confirm="Update this booking's status?"><t:csrf/><input type="hidden" name="booking_id" value="${r.bookingID}">
-        <select name="newStatus" style="width:auto;padding:.3rem"><c:forEach var="s" items="${statuses}"><option ${r.bookingStatus == s ? 'selected' : ''}>${s}</option></c:forEach></select>
+      <form method="post" class="actions booking-update" data-confirm="Update this booking's status?"><t:csrf/><input type="hidden" name="booking_id" value="${r.bookingID}">
+        <select name="newStatus" style="padding:.3rem"><c:forEach var="s" items="${statuses}"><option ${r.bookingStatus == s ? 'selected' : ''}>${s}</option></c:forEach></select>
         <button class="btn small">Save</button></form></c:when><c:otherwise><small>—</small></c:otherwise></c:choose></td></tr></c:forEach>
   <c:if test="${empty rows}"><tr><td colspan="11" class="empty">No bookings found.</td></tr></c:if>
 </table></div>
