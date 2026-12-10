@@ -14,11 +14,11 @@
   <div class="row"><button class="btn">${empty s ? 'Create schedule' : 'Save changes'}</button><a class="btn ghost" href="${ctx}/staff/schedules">Cancel</a></div>
 </form>
 </c:if>
-<form class="searchbar" action="${ctx}/staff/schedules"><input name="q" value="${f:h(q)}" placeholder="Search by outlet or date…"></form>
+<form class="searchbar" action="${ctx}/staff/schedules"><input name="q" value="${f:h(q)}" placeholder="Search by outlet or date"></form>
 <div class="card flush tablewrap"><table>
   <tr><th>Schedule</th><th>Outlet</th><th>Date</th><th>Time slot</th><th>Available slots</th><th>Actions</th></tr>
   <c:forEach var="r" items="${rows}">
-  <tr><td>${f:id('SCH', r.scheduleID)}</td><td><b>${f:h(r.outletName)}</b></td><td>${f:date(r.scheduleDate)}</td><td>${f:time(r.startTime)} – ${f:time(r.endTime)}</td>
+  <tr><td>${f:id('SCH', r.scheduleID)}</td><td><b>${f:h(r.outletName)}</b></td><td>${f:date(r.scheduleDate)}</td><td>${f:time(r.startTime)} to ${f:time(r.endTime)}</td>
     <td><div class="row" style="gap:.6rem;flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${empty r.pct ? 0 : r.pct}%"></i></div><b>${r.availableSlot}/${r.totalSlot}</b></div></td>
     <td><div class="actions"><a class="btn small ghost" href="${ctx}/staff/schedules?edit=${r.scheduleID}">Update</a>
       <form method="post" data-confirm="Delete this schedule?"><t:csrf/><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="${r.scheduleID}"><button class="btn small danger">Delete</button></form></div></td></tr>
