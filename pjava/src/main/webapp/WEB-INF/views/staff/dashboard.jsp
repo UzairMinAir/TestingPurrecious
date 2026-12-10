@@ -23,7 +23,7 @@
 <h2>Today's Schedule</h2>
 <div class="card flush">
   <c:forEach var="t" items="${today}">
-  <div class="sumline"><span><b style="color:var(--ink)">${f:time(t.startTime)} – ${f:time(t.endTime)}</b><br><small>${f:h(t.outletName)}</small></span>
+  <div class="sumline"><span><b style="color:var(--ink)">${f:time(t.startTime)} to ${f:time(t.endTime)}</b><br><small>${f:h(t.outletName)}</small></span>
     <span style="color:var(--p)">${t.availableSlot}/${t.totalSlot} slots available</span></div>
   </c:forEach>
   <c:if test="${empty today}"><div class="empty">No schedules for today. <a href="${ctx}/staff/schedules?new=1">Create one</a>.</div></c:if>
