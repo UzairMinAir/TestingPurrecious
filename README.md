@@ -13,6 +13,9 @@ database/database.sql          legacy MySQL schema
 database/database_heroku.sql   legacy MySQL schema for hosted databases
 ```
 
+## REST API for Postman
+The standalone Spring Boot API is in [`api-service/`](./api-service/README.md). It exposes customer, staff, booking, payment, service, outlet, and schedule workflows as JSON and includes an importable Postman collection. It shares the existing PostgreSQL database and runs separately from the Servlet/JSP web application.
+
 ## Run in Eclipse (local)
 1. Install **Eclipse IDE for Enterprise Java and Web Developers** (has Maven + Tomcat support) and **Apache Tomcat 9** (NOT 10 – it uses javax.servlet) and **JDK 11 or newer**.
 2. Start PostgreSQL and create/load a schema compatible with the application. The SQL files in `database/` are MySQL-specific and cannot be imported into PostgreSQL as-is.

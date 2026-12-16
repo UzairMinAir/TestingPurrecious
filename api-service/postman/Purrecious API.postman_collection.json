@@ -1,0 +1,229 @@
+{
+  "info": {
+    "_postman_id": "95bcdfd0-13d8-4ed1-bfe2-15bb8c485ca1",
+    "name": "Purrecious API",
+    "description": "JSON API for the Purrecious pet boarding and grooming system. Login stores the bearer token in the collection variable `token`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "petId", "value": "1" },
+    { "key": "serviceId", "value": "1" },
+    { "key": "scheduleId", "value": "4" },
+    { "key": "bookingId", "value": "101" },
+    { "key": "customerId", "value": "1" },
+    { "key": "staffId", "value": "1" },
+    { "key": "outletId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health",
+            "auth": { "type": "noauth" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Customer\",\n  \"email\": \"new.customer@example.com\",\n  \"phone\": \"012-3456789\",\n  \"password\": \"customer123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register",
+            "auth": { "type": "noauth" }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('token', pm.response.json().accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@demo.com\",\n  \"password\": \"customer123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": { "type": "noauth" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalog",
+      "item": [
+        { "name": "Services", "request": { "method": "GET", "url": "{{baseUrl}}/api/catalog/services", "auth": { "type": "noauth" } } },
+        { "name": "Outlets", "request": { "method": "GET", "url": "{{baseUrl}}/api/catalog/outlets", "auth": { "type": "noauth" } } },
+        { "name": "Available schedules", "request": { "method": "GET", "url": "{{baseUrl}}/api/catalog/schedules", "auth": { "type": "noauth" } } }
+      ]
+    },
+    {
+      "name": "Customer",
+      "item": [
+        { "name": "My profile", "request": { "method": "GET", "url": "{{baseUrl}}/api/customer/me", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/api/customer/dashboard", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        {
+          "name": "Update account",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated Customer\",\n  \"email\": \"customer@demo.com\",\n  \"phone\": \"012-3456789\",\n  \"address\": \"12 Pet Street\"\n}" },
+            "url": "{{baseUrl}}/api/customer/account",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }
+          }
+        },
+        { "name": "List pets", "request": { "method": "GET", "url": "{{baseUrl}}/api/customer/pets", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        {
+          "name": "Add pet",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"petName\": \"Mochi\",\n  \"breed\": \"Domestic Shorthair\",\n  \"age\": 2,\n  \"weight\": 4.2,\n  \"vaccinationStatus\": \"Up to date\",\n  \"notes\": \"Calm around other cats\"\n}" },
+            "url": "{{baseUrl}}/api/customer/pets",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }
+          }
+        },
+        { "name": "Get pet", "request": { "method": "GET", "url": "{{baseUrl}}/api/customer/pets/{{petId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        {
+          "name": "Update pet",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"petName\": \"Miko\",\n  \"breed\": \"Persian\",\n  \"age\": 3,\n  \"weight\": 4.5,\n  \"vaccinationStatus\": \"Up to date\",\n  \"notes\": \"Updated notes\"\n}" },
+            "url": "{{baseUrl}}/api/customer/pets/{{petId}}",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }
+          }
+        },
+        { "name": "List bookings", "request": { "method": "GET", "url": "{{baseUrl}}/api/customer/bookings", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        {
+          "name": "Create booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"petId\": {{petId}},\n  \"serviceId\": {{serviceId}},\n  \"scheduleId\": {{scheduleId}},\n  \"checkOutDate\": \"2026-12-20\"\n}" },
+            "url": "{{baseUrl}}/api/customer/bookings",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }
+          }
+        },
+        { "name": "Get booking", "request": { "method": "GET", "url": "{{baseUrl}}/api/customer/bookings/{{bookingId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        {
+          "name": "Pay for booking (simulated)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"paymentMethod\": \"Online Banking\"\n}" },
+            "url": "{{baseUrl}}/api/customer/bookings/{{bookingId}}/payment",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }
+          }
+        },
+        { "name": "Cancel booking", "request": { "method": "POST", "url": "{{baseUrl}}/api/customer/bookings/{{bookingId}}/cancel", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Get paid receipt", "request": { "method": "GET", "url": "{{baseUrl}}/api/customer/bookings/{{bookingId}}/receipt", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } }
+      ]
+    },
+    {
+      "name": "Staff",
+      "item": [
+        {
+          "name": "Login as staff",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('token', pm.response.json().accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"staff@purrecious.com\",\n  \"password\": \"staff123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": { "type": "noauth" }
+          }
+        },
+        { "name": "Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/api/staff/dashboard", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Search customers", "request": { "method": "GET", "url": "{{baseUrl}}/api/staff/customers?q=", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        {
+          "name": "Update customer",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated Customer\",\n  \"email\": \"customer@demo.com\",\n  \"phone\": \"012-3456789\",\n  \"address\": \"12 Pet Street\"\n}" },
+            "url": "{{baseUrl}}/api/staff/customers/{{customerId}}",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }
+          }
+        },
+        { "name": "Search pets", "request": { "method": "GET", "url": "{{baseUrl}}/api/staff/pets?q=", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Update pet", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"petName\": \"Miko\",\n  \"breed\": \"Persian\",\n  \"age\": 3,\n  \"weight\": 4.5,\n  \"vaccinationStatus\": \"Up to date\",\n  \"notes\": \"Updated notes\"\n}" }, "url": "{{baseUrl}}/api/staff/pets/{{petId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Search bookings", "request": { "method": "GET", "url": "{{baseUrl}}/api/staff/bookings?q=&status=", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        {
+          "name": "Change booking status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Completed\"\n}" },
+            "url": "{{baseUrl}}/api/staff/bookings/{{bookingId}}",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }
+          }
+        },
+        { "name": "Get booking receipt", "request": { "method": "GET", "url": "{{baseUrl}}/api/staff/bookings/{{bookingId}}/receipt", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Payments", "request": { "method": "GET", "url": "{{baseUrl}}/api/staff/payments?q=", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Schedules", "request": { "method": "GET", "url": "{{baseUrl}}/api/staff/schedules", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        {
+          "name": "Create schedule",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"scheduleDate\": \"2026-12-22\",\n  \"startTime\": \"09:00\",\n  \"endTime\": \"12:00\",\n  \"totalSlot\": 5,\n  \"outletID\": 1\n}" },
+            "url": "{{baseUrl}}/api/staff/schedules",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }
+          }
+        },
+        { "name": "Update schedule", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"scheduleDate\": \"2026-12-22\",\n  \"startTime\": \"09:00\",\n  \"endTime\": \"12:00\",\n  \"totalSlot\": 6,\n  \"outletID\": 1\n}" }, "url": "{{baseUrl}}/api/staff/schedules/{{scheduleId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Delete schedule", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/staff/schedules/{{scheduleId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Outlets", "request": { "method": "GET", "url": "{{baseUrl}}/api/staff/outlets", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Create outlet", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"outletName\": \"New Branch\",\n  \"outletAddress\": \"10 Main Street\",\n  \"outletPhone\": \"06-123 4567\",\n  \"outletEmail\": \"branch@example.com\"\n}" }, "url": "{{baseUrl}}/api/staff/outlets", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Update outlet", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"outletName\": \"Ayer Keroh Branch\",\n  \"outletAddress\": \"17 Jalan Takh 15\",\n  \"outletPhone\": \"06-232 1234\",\n  \"outletEmail\": \"ayerkeroh@purrecious.com\"\n}" }, "url": "{{baseUrl}}/api/staff/outlets/{{outletId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Delete outlet", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/staff/outlets/{{outletId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Services", "request": { "method": "GET", "url": "{{baseUrl}}/api/staff/services", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Create service", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"serviceName\": \"Premium Grooming\",\n  \"serviceType\": \"Grooming\",\n  \"price\": 90,\n  \"serviceDesc\": \"Full groom\",\n  \"outletID\": 1,\n  \"groomingType\": \"Premium\",\n  \"serviceDetails\": \"Bath and grooming\"\n}" }, "url": "{{baseUrl}}/api/staff/services", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Update service", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"serviceName\": \"Premium Grooming\",\n  \"serviceType\": \"Grooming\",\n  \"price\": 90,\n  \"serviceDesc\": \"Full groom\",\n  \"outletID\": 1,\n  \"groomingType\": \"Premium\",\n  \"serviceDetails\": \"Bath and grooming\"\n}" }, "url": "{{baseUrl}}/api/staff/services/{{serviceId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Delete service", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/staff/services/{{serviceId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Staff accounts (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/api/staff/staff-accounts", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Create staff account (Admin)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"staffName\": \"New Staff\",\n  \"staffEmail\": \"new.staff@example.com\",\n  \"staffPhone\": \"012-1234567\",\n  \"position\": \"Groomer\",\n  \"accessLevel\": \"Staff\",\n  \"password\": \"staff123\"\n}" }, "url": "{{baseUrl}}/api/staff/staff-accounts", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Update staff account (Admin)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"staffName\": \"Updated Staff\",\n  \"staffEmail\": \"new.staff@example.com\",\n  \"staffPhone\": \"012-1234567\",\n  \"position\": \"Groomer\",\n  \"accessLevel\": \"Staff\"\n}" }, "url": "{{baseUrl}}/api/staff/staff-accounts/{{staffId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } },
+        { "name": "Delete staff account (Admin)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/staff/staff-accounts/{{staffId}}", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] } } }
+      ]
+    }
+  ]
+}
