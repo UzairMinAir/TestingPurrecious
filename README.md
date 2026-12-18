@@ -4,14 +4,18 @@ CSC584 Enterprise Programming · **Java (Servlet + JSP + JDBC) · PostgreSQL · 
 ## Project structure
 ```
 src/main/java/com/purrecious/
-  util/   Db (JDBC helper) · Sql (shared queries + cancel rule) · Fmt (EL functions) · Json
-  web/    SecurityFilter (CSRF + login check) · AuthServlet · CustomerServlet · StaffServlet · ReceiptServlet
+  web/          HTTP controllers (Servlets) + SecurityFilter (CSRF and login checks)
+  service/      Authentication, customer, staff, booking, and receipt workflows and rules
+  repository/   JDBC queries and persistence operations
+  util/         Db (JDBC helper) · Sql (shared queries) · Fmt (EL functions) · Json
 src/main/webapp/
   WEB-INF/views/   JSP pages (View)      WEB-INF/tags/  layout, csrf, flash
   assets/          css + js
 database/database.sql          legacy MySQL schema
 database/database_heroku.sql   legacy MySQL schema for hosted databases
 ```
+
+The web application follows MVC: servlets handle HTTP requests and select JSP views, services apply workflow and validation rules, and repositories isolate database access. JSPs are stored under `WEB-INF` so they are rendered through the controllers.
 
 ## REST API for Postman
 The standalone Spring Boot API is in [`api-service/`](./api-service/README.md). It exposes customer, staff, booking, payment, service, outlet, and schedule workflows as JSON and includes an importable Postman collection. It shares the existing PostgreSQL database and runs separately from the Servlet/JSP web application.
